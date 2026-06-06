@@ -1,0 +1,34 @@
+
+RAG System Test Document
+
+This document is used to evaluate the RAG-powered Q&A system.
+
+Main Topic:
+This system allows users to ask natural language questions over documents.
+It uses retrieval-augmented generation to provide accurate, grounded answers.
+
+Methodology:
+The system uses semantic chunking to split documents at paragraph boundaries.
+Documents are embedded using OpenAI's text-embedding-3-small model.
+Embeddings are stored in a FAISS vector database for fast similarity search.
+Queries are answered by retrieving relevant chunks and passing them to GPT-4.
+
+Key Findings:
+- Semantic chunking outperforms fixed character chunking
+- Evaluation frameworks are essential for catching hallucinations
+- Latency averages under 2 seconds per query
+
+Limitations:
+- System requires an OpenAI API key
+- Performance depends on document quality
+- Very long documents may require chunking optimization
+
+Recommendations:
+- Always evaluate with a diverse benchmark query set
+- Monitor hallucination rates in production
+- Use HITL review for high-stakes decisions
+
+Data:
+The system was tested on 50+ benchmark queries across multiple document types.
+Results showed 85%+ accuracy on factual retrieval tasks.
+            
